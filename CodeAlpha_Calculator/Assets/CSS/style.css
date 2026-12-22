@@ -1,0 +1,251 @@
+:root {
+    --bg-base: #070b14;
+    --glass-bg: rgba(19, 25, 39, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --screen-bg: rgba(7, 11, 20, 0.78);
+    --text-primary: #f8fafc;
+    --text-muted: #64748b;
+    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background-color: var(--bg-base);
+    background-image:
+        radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.18), transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 50%, #111827 0%, #070b14 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.calculator-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#calculator {
+    width: min(348px, 92vw);
+    padding: 20px;
+    border-radius: 26px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.58),
+        0 8px 20px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Header with ON/OFF toggle */
+.calc-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+    padding: 0 2px;
+}
+
+#off-on {
+    min-width: 72px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: background 150ms ease, border-color 150ms ease, transform 100ms ease, color 150ms ease;
+}
+
+#off-on:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+
+#off-on:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+/* Display Screen */
+#screen {
+    width: 100%;
+    height: 76px;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--screen-bg);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 2.1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    text-align: right;
+    outline: none;
+    box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.52),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 180ms ease, box-shadow 180ms ease, opacity 200ms ease;
+}
+
+#screen::placeholder {
+    color: var(--text-muted);
+}
+
+#screen:focus {
+    border-color: rgba(99, 102, 241, 0.55);
+    box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.52),
+        0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+#screen:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Keypad Grid */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+}
+
+.keypad > input {
+    width: 100%;
+    height: 58px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition:
+        transform 100ms ease,
+        box-shadow 140ms ease,
+        background 150ms ease,
+        border-color 150ms ease,
+        opacity 180ms ease;
+}
+
+/* Number Keys */
+#calculator .btn-number {
+    background: rgba(255, 255, 255, 0.065);
+    color: #f1f5f9;
+}
+
+#calculator .btn-number:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.125);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Utility Keys (AC, DEL, %) */
+#calculator .btn-utility {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.24);
+    color: #7dd3fc;
+    font-size: 0.98rem;
+    letter-spacing: 0.03em;
+}
+
+#calculator .btn-utility:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #bae6fd;
+}
+
+/* Operator Keys (+, -, /, *) */
+#calculator .btn-operator {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.28);
+    color: #fbbf24;
+    font-size: 1.28rem;
+}
+
+#calculator .btn-operator:hover:not(:disabled) {
+    background: rgba(245, 158, 11, 0.26);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+}
+
+/* Equals Key (=) */
+#calculator .btn-equals {
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    border-color: rgba(147, 197, 253, 0.4);
+    color: #ffffff;
+    font-size: 1.32rem;
+    box-shadow:
+        0 8px 20px rgba(79, 70, 229, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+#calculator .btn-equals:hover:not(:disabled) {
+    background: linear-gradient(135deg, #60a5fa 0%, #818cf8 100%);
+    box-shadow:
+        0 10px 24px rgba(79, 70, 229, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Tactile Press, Focus & Disabled States */
+#calculator .keypad > input:active:not(:disabled) {
+    transform: translateY(2px) scale(0.97);
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.3),
+        inset 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+#calculator .keypad > input:focus-visible,
+#off-on:focus-visible {
+    outline: 2px solid rgba(129, 140, 248, 0.8);
+    outline-offset: 2px;
+}
+
+#calculator .keypad > input:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+@media (max-width: 360px) {
+    #calculator {
+        padding: 16px;
+        border-radius: 22px;
+    }
+
+    #screen {
+        height: 68px;
+        font-size: 1.85rem;
+    }
+
+    .keypad > input {
+        height: 52px;
+    }
+}
+
+

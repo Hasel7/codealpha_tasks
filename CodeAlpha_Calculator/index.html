@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Calculator</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <!-- CSS Link -->
+    <link rel='stylesheet' type='text/css' media='screen' href='Assets/CSS/style.css'>
+</head>
+
+<body>
+    <main class="calculator-wrapper">
+        <form action="" autocomplete="off">
+            <div id="calculator">
+                <div class="calc-header">
+                    <button type="button" id="off-on" aria-label="Toggle calculator power">ON/OFF</button>
+                </div>
+
+                <input type="text" name="" id="screen" placeholder="0" aria-label="Calculator display">
+
+                <div class="keypad">
+                    <input type="reset" value="AC" class="btn-utility">
+                    <input type="button" value="DEL" id="del" class="btn-utility">
+                    <input type="button" value="%" class="btn-utility">
+                    <input type="button" value="+" class="btn-operator">
+
+                    <input type="button" value="7" id="seven" class="btn-number">
+                    <input type="button" value="8" class="btn-number">
+                    <input type="button" value="9" class="btn-number">
+                    <input type="button" value="-" class="btn-operator">
+
+                    <input type="button" value="4" class="btn-number">
+                    <input type="button" value="5" class="btn-number">
+                    <input type="button" value="6" class="btn-number">
+                    <input type="button" valuhe="/" class="btn-operator">
+
+                    <input type="button" value="1" class="btn-number">
+                    <input type="button" value="2" class="btn-number">
+                    <input type="button" value="3" class="btn-number">
+                    <input type="button" value="*" class="btn-operator">
+
+                    <input type="button" value="0" class="btn-number">
+                    <input type="button" value="00" class="btn-number">
+                    <input type="button" value="." class="btn-number">
+                    <input type="button" value="=" id="equal-to" class="btn-equals">
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- JavaScript Link -->
+    <script src="Assets/JS/app.js"></script>
+</body>
+
+</html>
+
+
