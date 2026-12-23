@@ -165,7 +165,7 @@ body {
     border-color: rgba(255, 255, 255, 0.18);
 }
 
-/* Utility Keys (AC, DEL, %) */
+/* Utility Keys */
 #calculator .btn-utility {
     background: rgba(56, 189, 248, 0.14);
     border-color: rgba(56, 189, 248, 0.24);
@@ -180,7 +180,7 @@ body {
     color: #bae6fd;
 }
 
-/* Operator Keys (+, -, /, *) */
+/* Operator Keys  */
 #calculator .btn-operator {
     background: rgba(245, 158, 11, 0.16);
     border-color: rgba(245, 158, 11, 0.28);

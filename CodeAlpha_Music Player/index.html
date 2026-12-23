@@ -5,64 +5,82 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Music Player</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" media="screen" href="Assets/CSS/style.css">
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="font-sans min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white flex items-center justify-center p-4">
-    <main id="music-player" class="w-full max-w-sm bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl p-5 flex flex-col items-center">
+<body
+    class="font-sans min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white flex items-center justify-center p-4">
+    <main id="music-player"
+        class="w-full max-w-sm bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl p-5 flex flex-col items-center">
+        <!-- Album Info -->
         <div class="w-full flex items-center justify-between mb-3 text-xs uppercase tracking-widest text-slate-400">
             <span>Now Playing</span>
             <span id="track-counter">1 / 2</span>
         </div>
 
         <div class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shadow-xl ring-1 ring-white/15">
-            <img src="Assets/Images/pexels-nastya-gold-2149594726-30694611.jpg" alt="Album cover" id="song-image" class="w-full h-full object-cover transition-transform duration-500">
+            <img src="Assets/Images/pexels-nastya-gold-2149594726-30694611.jpg" alt="Album cover" id="song-image"
+                class="w-full h-full object-cover transition-transform duration-500">
         </div>
-
+        <!-- Song Title & Artist -->
         <div class="w-full text-center mt-4">
             <h1 id="song-name" class="text-xl font-bold tracking-tight text-white truncate">Matushka Ultrafunk</h1>
             <p id="song-artist" class="text-xs text-slate-400 mt-0.5 truncate">Phonk</p>
         </div>
-
+        <!-- Progress Bar -->
         <div class="w-full mt-4">
-            <input type="range" id="slider-song" min="0" max="100" value="0" step="0.1" aria-label="Song progress" class="w-full">
+            <input type="range" id="slider-song" min="0" max="100" value="0" step="0.1" aria-label="Song progress"
+                class="w-full">
             <div class="flex justify-between text-xs text-slate-400 mt-1 font-mono">
                 <span id="current-time">0:00</span>
                 <span id="total-duration">0:00</span>
             </div>
         </div>
-
+        <!-- Music Buttons -->
         <div id="music-buttons" class="w-full flex items-center justify-center gap-4 mt-3">
-            <button type="button" id="shuffle-song" aria-label="Toggle shuffle" title="Shuffle: Off" class="player-btn text-slate-400 hover:text-white transition">
+            <button type="button" id="shuffle-song" aria-label="Toggle shuffle" title="Shuffle: Off"
+                class="player-btn text-slate-400 hover:text-white transition">
                 <i class="fa-solid fa-shuffle text-base"></i>
             </button>
-            <button type="button" id="prev-song" aria-label="Previous song" title="Previous" class="player-btn text-slate-200 hover:text-white transition">
+            <button type="button" id="prev-song" aria-label="Previous song" title="Previous"
+                class="player-btn text-slate-200 hover:text-white transition">
                 <i class="fa-solid fa-backward-step text-xl"></i>
             </button>
-            <button type="button" id="playpause-song" aria-label="Play" title="Play / Pause" class="player-btn text-indigo-400 hover:text-indigo-300 transition transform hover:scale-105 active:scale-95">
+            <button type="button" id="playpause-song" aria-label="Play" title="Play / Pause"
+                class="player-btn text-indigo-400 hover:text-indigo-300 transition transform hover:scale-105 active:scale-95">
                 <i class="fa-solid fa-circle-play text-4xl"></i>
             </button>
-            <button type="button" id="next-song" aria-label="Next song" title="Next" class="player-btn text-slate-200 hover:text-white transition">
+            <button type="button" id="next-song" aria-label="Next song" title="Next"
+                class="player-btn text-slate-200 hover:text-white transition">
                 <i class="fa-solid fa-forward-step text-xl"></i>
             </button>
-            <button type="button" id="repeat-song" aria-label="Repeat: Off" title="Repeat: Off" class="player-btn relative text-slate-400 hover:text-white transition">
+            <button type="button" id="repeat-song" aria-label="Repeat: Off" title="Repeat: Off"
+                class="player-btn relative text-slate-400 hover:text-white transition">
                 <i class="fa-solid fa-repeat text-base"></i>
-                <span id="repeat-badge" class="hidden absolute -top-1 -right-1.5 text-[10px] font-bold bg-indigo-500 text-white rounded-full w-4 h-4 leading-4 text-center">1</span>
+                <span id="repeat-badge"
+                    class="hidden absolute -top-1 -right-1.5 text-[10px] font-bold bg-indigo-500 text-white rounded-full w-4 h-4 leading-4 text-center">1</span>
             </button>
         </div>
-
+        <!-- Volume Control -->
         <div class="w-full flex items-center gap-3 mt-4 pt-3 border-t border-white/10">
-            <button type="button" id="mute-btn" aria-label="Mute or unmute" title="Mute / Unmute" class="text-slate-400 hover:text-white transition w-6 text-center cursor-pointer">
+            <button type="button" id="mute-btn" aria-label="Mute or unmute" title="Mute / Unmute"
+                class="text-slate-400 hover:text-white transition w-6 text-center cursor-pointer">
                 <i class="fa-solid fa-volume-high text-sm"></i>
             </button>
-            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" class="w-full">
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"
+                class="w-full">
         </div>
-
+        <!-- Playlist -->
         <div class="w-full mt-3 pt-3 border-t border-white/10">
-            <button type="button" id="playlist-toggle" aria-expanded="false" aria-controls="playlist" class="w-full flex items-center justify-between text-xs uppercase tracking-widest text-slate-400 hover:text-white transition cursor-pointer">
+            <button type="button" id="playlist-toggle" aria-expanded="false" aria-controls="playlist"
+                class="w-full flex items-center justify-between text-xs uppercase tracking-widest text-slate-400 hover:text-white transition cursor-pointer">
                 <span>Playlist</span>
                 <i id="playlist-chevron" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
             </button>
